@@ -8,7 +8,7 @@ LG, 8 gamma categories (alpha 0.3238), indel-aware rates, gene 91663's indel mod
 
 Commands (from the repo root; `--n-sites 500` or `1000`):
 1. `python experiments/tree_inference/simulate_alignments.py --n-sites 500`
-2. `python experiments/tree_inference/run_raxml.py --n-sites 500` (RAxML-NG `--fast`, which ignores rho; needs `bins/raxml-ng`)
+2. `python experiments/tree_inference/run_raxml.py --n-sites 500` (needs `bins/raxml-ng`)
 3. `python experiments/tree_inference/analyze_raxml.py --n-sites 500`
 4. `python experiments/tree_inference/run_codeml_rho.py --n-sites 500` (codeml with the true topology, rho fixed 0 vs free)
 
