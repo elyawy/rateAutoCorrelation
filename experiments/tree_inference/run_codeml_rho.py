@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 from ete3 import Tree
 from scipy.stats import wilcoxon
+from tqdm import tqdm
 
 import config
 
@@ -94,7 +95,7 @@ def main():
 
     jobs = [(f, free) for f in sorted(sims.glob("*.fasta")) for free in (False, True)]
     with ThreadPoolExecutor(args.cores) as pool:
-        dirs = list(pool.map(lambda j: run(j[0], j[1], newick, args.codeml, args.lg_dat, out_root, args.timeout), jobs))
+        dirs = list(tqdm(pool.map(lambda j: run(j[0], j[1], newick, args.codeml, args.lg_dat, out_root, args.timeout), jobs), total=len(jobs), desc="codeml"))
 
     rows, failed = [], 0
     for (fasta, free), d in zip(jobs, dirs):
