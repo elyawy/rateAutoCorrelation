@@ -20,4 +20,4 @@ dependencies = [
 
 [tool.setuptools]
 py-modules = ["config"]
-packages = ["common", "training", "pipeline", "experiments", "figures"]
+packages = ["common", "pipeline", "experiments", "figures"]

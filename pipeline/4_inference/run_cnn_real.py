@@ -34,7 +34,7 @@ def main():
     parser = argparse.ArgumentParser(description="Evaluate the trained CNN on real MSAs")
     parser.add_argument("--msa-dir", type=str, default=str(config.REAL_MSA_DIR))
     parser.add_argument("--weights", type=str, default=config.MODEL_PATH)
-    parser.add_argument("--out", type=str, default=str(pathlib.Path(config.RESULTS_DIR) / "real_data" / "results_real_new.csv"))
+    parser.add_argument("--out", type=str, default=str(pathlib.Path(config.RESULTS_DIR) / "real_data" / "results_real.csv"))
     args = parser.parse_args()
 
     model = RhoRegressor()
@@ -50,9 +50,9 @@ def main():
         with torch.no_grad():
             rho = model(x, s).item()
         elapsed = time.time() - start
-        rows.append({"gene": msa.stem, "time": elapsed, "rho": rho})
+        rows.append({"gene": msa.stem, "time": elapsed, "nn_rho": rho})
 
-    df = pd.DataFrame(rows, columns=["gene", "time", "rho"])
+    df = pd.DataFrame(rows, columns=["gene", "time", "nn_rho"])
     pathlib.Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(args.out, index=False)
     print(f"wrote {len(df)} rows to {args.out}")

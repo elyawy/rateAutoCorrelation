@@ -2,7 +2,7 @@
 Compare the rho regressor with codeml's ML rho on the real OrthoMaM protein MSAs.
 
 Reads msas/{gene}.fasta, codeml_runs_real/{gene}/mlb and protein_estimates.csv,
-writes results_real.csv (gene, alpha, nn_rho, codeml_rho) and prints correlation / RMSE.
+writes comparison_results_real.csv (gene, alpha, nn_rho, codeml_rho) and prints correlation / RMSE.
 """
 
 import pathlib
@@ -66,7 +66,7 @@ def main():
     df = pd.DataFrame(rows)
     est = pd.read_csv(ESTIMATES_CSV, usecols=["gene", "alpha"]).astype({"gene": str})
     df = df.merge(est, on="gene", how="left")
-    output_path = pathlib.Path(config.RESULTS_DIR) / "real_data" / "results_real.csv"
+    output_path = pathlib.Path(config.RESULTS_DIR) / "real_data" / "comparison_results_real.csv"
     output_path.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(output_path, index=False)
     print(f"wrote {output_path}")

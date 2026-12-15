@@ -3,8 +3,8 @@ Realign the simulated MSAs with MAFFT (FFT-NS-1, via the itaxotools-mafftpy pack
 how much alignment error alone changes the rho estimates.
 
 For each sim_msas/{gene}.fasta: drop the gaps, realign, write sim_msas_mafft/{gene}.fasta.
-Trees are unchanged (sim_trees/), so the realigned MSAs can go straight into 2_run_codeml_real.py:
-    python 2_run_codeml_real.py --tree-dir sim_trees --msa-dir sim_msas_mafft --runs-dir codeml_runs_sim_mafft
+Trees are unchanged (sim_trees/), so the realigned MSAs can go straight into pipeline/3_codeml/run_codeml.py:
+    python pipeline/3_codeml/run_codeml.py --tree-dir sim_trees --msa-dir sim_msas_mafft --runs-dir codeml_runs_sim_mafft
 """
 
 import argparse

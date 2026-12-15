@@ -4,7 +4,7 @@ Question: how much does codeml rho shift when indel-aware versus indel-blind mod
 
 Inputs: paired simulations and codeml outputs.
 
-Command: `python experiments/indel_experiment/1_simulate.py`
+Command: `python experiments/indel_experiment/simulate_indel_vs_noindel.py`
 
 Output: bias estimates in `results/indel_experiment/`.
 

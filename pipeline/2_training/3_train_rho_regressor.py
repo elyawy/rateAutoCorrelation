@@ -1,5 +1,5 @@
 """
-Train the CNN+MLP rho regressor on simulations made by generate_sims_amino_indel_v2.py.
+Train the CNN+MLP rho regressor on simulations made by 2_generate_training_sims.py.
 
 For each window size in WINDOW_SIZES, trains a separate regressor to predict rho from MSA summary features,
 then evaluates it on held-out genes at every length in TEST_SIZES.
@@ -17,7 +17,7 @@ from common.model import RhoRegressor
 
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-# keep these in sync with generate_sims_amino_indel_v2.py (they decide which files are read)
+# keep these in sync with 2_generate_training_sims.py (they decide which files are read)
 WINDOW_SIZES = config.WINDOW_SIZES
 TEST_SIZES = config.TEST_SIZES
 N_TRAIN = config.N_TRAIN
@@ -29,7 +29,7 @@ def load_sims(window_size: int, n_samples: int, split: str) -> dict:
     """Load a dataset saved by the generation script."""
     path = Path(config.TRAINING_SIMULATION_DIR) / f"sims_{FILE_TAG}_w{window_size}_n{n_samples}_{split}.npz"
     if not path.exists():
-        raise FileNotFoundError(f"{path} not found - run generate_sims_amino_indel_v2.py and copy its output here")
+        raise FileNotFoundError(f"{path} not found - run 2_generate_training_sims.py and copy its output here")
     print(f"  loading simulations from {path}")
     saved = np.load(path)
     data = {k: torch.from_numpy(saved[k]) for k in ("features", "scalars", "rho", "alpha")}

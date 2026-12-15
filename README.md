@@ -30,11 +30,11 @@ python scripts/download_data.py
 
 ## Main commands
 
-- `python pipeline/2_training/generate_sims_amino_indel_v2.py`
-- `python pipeline/2_training/train_rho_regressor_amino_indel_v2.py`
+- `python pipeline/2_training/2_generate_training_sims.py`
+- `python pipeline/2_training/3_train_rho_regressor.py`
 - `python pipeline/3_codeml/run_codeml.py --help`
-- `python experiments/sim_benchmark/3_compare.py`
-- `python experiments/real_data/3_compare_real.py`
+- `python experiments/sim_benchmark/compare_codeml_vs_cnn_sim.py`
+- `python experiments/real_data/compare_codeml_vs_cnn_real.py`
 
 ## Results index
 

@@ -4,7 +4,7 @@ Question: how closely does the CNN recover the true rho on held-out simulated al
 
 Inputs: generated simulation files, codeml outputs, and the trained model.
 
-Command: `python experiments/sim_benchmark/3_compare.py`
+Command: `python experiments/sim_benchmark/compare_codeml_vs_cnn_sim.py`
 
 Output: `results/sim_benchmark/results.csv`.
 

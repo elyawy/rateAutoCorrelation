@@ -4,7 +4,7 @@ Question: does trimming gap columns before running codeml improve or degrade the
 
 Inputs: gapped and stripped alignments and matched codeml runs.
 
-Commands: `python experiments/stripped_core/2_prepare_data.py`,
+Commands: `python experiments/stripped_core/prepare_stripped_results.py`,
 `python pipeline/3_codeml/run_codeml.py --mode core`, then
 `python pipeline/4_inference/run_cnn_stripped.py`.
 

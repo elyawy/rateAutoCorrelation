@@ -1,6 +1,6 @@
 """
-Shared cleaning of the unfiltered OrthoMaM protein alignments, used by find_gappy_msas.py and
-estimate_selected_trees.py so both see identical alignments.
+Shared cleaning of the unfiltered OrthoMaM protein alignments, used by 1_find_gappy_msas.py and
+2_estimate_selected_trees.py so both see identical alignments.
 
 Rules:
   1. drop taxa containing 'X', '!' or an internal '*' (a '*' that is not the last non-gap character)

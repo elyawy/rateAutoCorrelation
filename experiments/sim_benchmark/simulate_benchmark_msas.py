@@ -3,7 +3,7 @@ Step 1: Simulate test MSAs for the rho regressor vs codeml comparison.
 
 For each (rho, scale) combination, N_SIMS_PER_COMBO sims are made:
   - random gene from the HELD-OUT genes (same split as the training script, so no tree was seen in training)
-  - the gene's own tree, alpha and indel model (same setup as train_rho_regressor_amino_indel_v2.py)
+  - the gene's own tree, alpha and indel model (same setup as 3_train_rho_regressor.py)
   - LG, 8 gamma categories, indel-aware rate correlation rho, alignment cropped/padded to MSA_LENGTH
   - branch lengths multiplied by scale
 
@@ -30,7 +30,7 @@ from msasim.distributions import ZipfDistribution
 import config
 from common.genes import held_out_genes, load_genes
 
-# gene split: keep in sync with train_rho_regressor_amino_indel_v2.py / generate_sims_amino_indel_v2.py
+# gene split: keep in sync with 3_train_rho_regressor.py / 2_generate_training_sims.py
 ESTIMATES_CSV = config.TRAIN_ESTIMATES_CSV
 INDEL_CSV = config.INDEL_PARAMS_CSV
 SPLIT_SEED = 0

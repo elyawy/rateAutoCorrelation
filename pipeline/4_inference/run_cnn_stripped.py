@@ -13,7 +13,7 @@ RUNS = {
 }
 MSAS = {"gapped": str(config.REAL_GAPPED_MSA_DIR), "stripped": str(config.REAL_STRIPPED_MSA_DIR)}
 WEIGHTS = config.MODEL_PATH
-OUT = str(config.REPO_ROOT / "results" / "stripped_core" / "results_real_stripped_new.csv")
+OUT = str(config.REPO_ROOT / "results" / "stripped_core" / "results_real_stripped.csv")
 CAP = 0.989
 
 def codeml_rho(run, g):

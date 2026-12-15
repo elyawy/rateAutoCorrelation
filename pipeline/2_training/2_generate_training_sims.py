@@ -1,6 +1,6 @@
 """
 Simulate the training / test data for the rho regressor (no training here, see
-train_rho_regressor_amino_indel_v2.py).
+3_train_rho_regressor.py).
 
 Simulations use LG on real OrthoMaM topologies with protein branch lengths per gene
 (protein_estimates.csv) and each gene's own inferred indel model (orthomam_indel_params.csv).
