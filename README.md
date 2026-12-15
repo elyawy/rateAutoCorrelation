@@ -42,6 +42,7 @@ python scripts/download_data.py
 - `results/real_data/` — real-data fit and correlation metrics
 - `results/stripped_core/` — gap-column stripping analysis
 - `results/indel_experiment/` — indel awareness benchmark
+- `results/tree_inference/` — RAxML-NG / codeml tree inference at rho 0 vs 0.9 (10-taxon tree)
 - `results/shuffle_control/` — shuffled-column control
 - `results/alignment_effect/` — MAFFT / alignment sensitivity analysis
 
