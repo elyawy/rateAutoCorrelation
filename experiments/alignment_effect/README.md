@@ -1,11 +1,14 @@
 # Alignment effect
 
-Question: how does alignment quality alter the recovered rho under MAFFT alignment?
+Question: how much does alignment error alone change the recovered rho (codeml and CNN)?
 
-Inputs: simulated alignments and downstream MAFFT / SP comparisons.
+Method: for each sampled rho (uniform 0.01-0.99, fixed reference tree and alpha), simulate one MSA with indels,
+strip its gaps, realign with MAFFT FFT-NS-1, and estimate rho on the true and on the MAFFT alignment.
+Also records the sum-of-pairs score (SOP) of the MAFFT alignment against the true one.
 
-Output: `results/alignment_effect/` metrics.
+Needs: `pip install itaxotools-mafftpy`, codeml in `bins/`, the reference tree (`data/reference_tree.nwk`).
 
-The existing MAFFT workflow is retained as a reproducibility folder. Its
-historical simulations use per-gene codeml-estimated rho and therefore mix rho
-with gene effects; a clean fixed-gene rho grid is not implemented.
+Command: `python experiments/alignment_effect/alignment_effect.py --n 100 --n-workers 4`
+
+Output: `results/alignment_effect/alignment_effect.csv` (one row per sample: true_rho, sop,
+codeml_true_aln, codeml_mafft, nn_true_aln, nn_mafft, ...); mean shifts and RMSE are printed at the end.
