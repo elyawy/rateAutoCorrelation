@@ -1,12 +1,13 @@
 """Predicted rho by alignment length: median and 25-75% band per length bin."""
-import sys
-
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-CSV_PATH = sys.argv[1] if len(sys.argv) > 1 else "results/orthomam_predictions_amino.csv"
-OUT_PATH = sys.argv[2] if len(sys.argv) > 2 else "results/plots/rho_by_length.png"
+import config
+
+PRED_CSV = config.REPO_ROOT / "results" / "real_data" / "results_real.csv"  # gene, time, nn_rho
+LENGTH_CSV = config.REPO_ROOT / "data" / "selected_msas.csv"  # gene, columns (alignment length after cleaning)
+OUT_PATH = config.REPO_ROOT / "results" / "plots" / "rho_by_length.png"
 
 BIN_EDGES = [100, 250, 500, 1000, 2000, np.inf]
 BIN_LABELS = ["100-250", "250-500", "500-1k", "1k-2k", "2k+"]
@@ -18,7 +19,9 @@ MUTED = "#6b7785"       # secondary text, grid
 SHADE = "#e4e7eb"       # "less reliable" region
 SURFACE = "#ffffff"
 
-df = pd.read_csv(CSV_PATH).dropna(subset=["pred_rho"])
+lengths = pd.read_csv(LENGTH_CSV, usecols=["gene", "columns"])
+df = pd.read_csv(PRED_CSV).merge(lengths, on="gene").rename(columns={"nn_rho": "pred_rho", "columns": "alignment_length"})
+df = df.dropna(subset=["pred_rho"])
 df["bin"] = pd.cut(df["alignment_length"], bins=BIN_EDGES, labels=BIN_LABELS, right=False)
 g = df.groupby("bin", observed=True)["pred_rho"]
 stats = pd.DataFrame({"n": g.size(), "q25": g.quantile(0.25), "median": g.median(), "q75": g.quantile(0.75)})

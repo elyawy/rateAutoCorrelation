@@ -9,6 +9,7 @@ Each dataset is saved to sims_{FILE_TAG}_w{window}_n{n}_{split}.npz; files that 
 Copy those files to the machine that trains.
 """
 
+import argparse
 import json
 import math
 import random
@@ -161,7 +162,7 @@ def generate_and_save(genes: list, n_samples: int, window_size: int, split: str)
     print(f"  saved simulations to {path}")
 
 
-def main():
+def main(test_only: bool = False):
     random.seed(config.SIMULATION_SEED)
     np.random.seed(config.SIMULATION_SEED)
     torch.manual_seed(config.TORCH_SEED)
@@ -176,7 +177,8 @@ def main():
 
     for window_size in WINDOW_SIZES:
         print(f"\n=== window_size={window_size} ===")
-        generate_and_save(train_genes, N_TRAIN, window_size, "train")
+        if not test_only:
+            generate_and_save(train_genes, N_TRAIN, window_size, "train")
         generate_and_save(test_genes, N_TEST, window_size, "test")
 
     # length-transfer test sets: held-out genes at the other window sizes
@@ -186,4 +188,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--test-only", action="store_true", help="skip the (large) training sets, only simulate test sets")
+    main(parser.parse_args().test_only)
