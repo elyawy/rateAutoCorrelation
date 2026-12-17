@@ -37,8 +37,8 @@ from common.model import RhoRegressor
 
 ROOT_LEN = 500
 GAMMA_CATEGORIES = 8
-INS_RATE, INS_ZIPF = 0.1, 2.15
-DEL_RATE, DEL_ZIPF = 0.3, 1.52
+INS_RATE, INS_ZIPF = 0.01, 2.15
+DEL_RATE, DEL_ZIPF = 0.03, 1.52
 ZIPF_TRUNCATION = 150
 MAFFT_CMD = "mafftpy-fftns1"  # console script installed by: pip install itaxotools-mafftpy
 
